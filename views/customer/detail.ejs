@@ -1,0 +1,48 @@
+<%- include('../partials/header') %>
+
+<nav aria-label="breadcrumb" class="mt-2 mb-4">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/" class="text-decoration-none" style="color: var(--accent-color);">Home</a></li>
+    <li class="breadcrumb-item"><a href="/?category=<%= product.category._id %>" class="text-decoration-none" style="color: var(--accent-color);"><%= product.category.name %></a></li>
+    <li class="breadcrumb-item active" aria-current="page"><%= product.name %></li>
+  </ol>
+</nav>
+
+<div class="card border-0 shadow-sm mb-5">
+  <div class="row g-0">
+    <!-- Product Image -->
+    <div class="col-12 col-md-6 p-4" style="background-color: rgba(192, 160, 128, 0.05);">
+      <% if(product.image) { %>
+        <img src="/uploads/products/<%= product.image %>" class="img-fluid rounded-3" alt="<%= product.name %>">
+      <% } else { %>
+        <div class="bg-light d-flex align-items-center justify-content-center rounded-3" style="height: 400px;">
+          <i class="fas fa-image text-muted fa-4x"></i>
+        </div>
+      <% } %>
+    </div>
+
+    <!-- Product Info -->
+    <div class="col-12 col-md-6">
+      <div class="card-body p-4 p-md-5">
+        <span class="badge bg-accent mb-2">Premium Collection</span>
+        <h2 class="card-title mb-3" style="color: var(--primary-color);"><%= product.name %></h2>
+        
+        <div class="d-flex align-items-center mb-4">
+          <span class="me-2" style="color: var(--accent-color);"><i class="fas fa-tag"></i></span>
+          <span class="text-muted">Category: <a href="/?category=<%= product.category._id %>" class="text-decoration-none" style="color: var(--accent-color);"><%= product.category.name %></a></span>
+        </div>
+        
+        <div class="mb-4">
+          <h5 class="mb-3" style="color: var(--primary-color);">Description</h5>
+          <p class="card-text" style="line-height: 1.8;"><%= product.description %></p>
+        </div>
+
+        <a href="/" class="btn btn-outline-primary">
+          <i class="fas fa-arrow-left me-2"></i>Back to Products
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
